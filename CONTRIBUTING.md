@@ -10,8 +10,8 @@ Thanks for your interest in contributing. Whether it's a typo fix, new chapter, 
 ```bash
 git clone https://github.com/YOUR_USERNAME/Next.JS-Learning.git
 cd Next.JS-Learning
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 3. Create a new branch for your changes
@@ -79,7 +79,7 @@ export const content: ContentBlock[] = [
 
 ## Pull Request Process
 
-1. Make sure your code builds without errors (`npm run build`)
+1. Make sure your code builds without errors (`pnpm build`)
 2. Keep PRs focused - one feature or fix per PR
 3. Write a clear PR title and description
 4. Reference any related issues

@@ -156,6 +156,31 @@ return (
     content:
       "The 'use cache' directive caches the entire function result, not just individual fetch calls.\n• Simpler than per-fetch config\n• Pair with cacheLife() for expiration control\n• Pair with cacheTag() for on-demand revalidation",
   },
+  { type: "heading", content: "Cross-Deployment Caching with 'use cache: remote' (16.5)", level: 3 },
+  {
+    type: "text",
+    content:
+      "'use cache: remote' stores results in a shared remote cache (on Vercel, the Runtime Cache) instead of in memory. Since Next.js 16.5, those entries survive a redeploy: if the function's code, the code it imports, and the environment variables it reads haven't changed, the new deployment reuses the old cache instead of starting cold.",
+  },
+  {
+    type: "code",
+    code: `import { db } from "@/lib/db";
+
+export async function getProduct(id: string) {
+"use cache: remote";
+return db.product.findUnique({ where: { id } });
+}`,
+    filename: "src/app/catalog/data.ts",
+    language: "tsx",
+    highlight: [4],
+  },
+  {
+    type: "callout",
+    calloutType: "warning",
+    title: "When the cache is NOT reused",
+    content:
+      "Turbopack builds the cache key from the function, everything it depends on, and the env values it reads.\n• Change any imported file → fresh cache\n• Change a read env variable → fresh cache\n• Dynamic env access like process.env[name] → Turbopack can't track it, so it falls back to a per-deployment key\nEntries still expire and revalidate normally with cacheLife() and cacheTag().",
+  },
   {
     type: "video",
     title: "Watch and Learn",

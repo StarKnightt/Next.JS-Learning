@@ -39,7 +39,7 @@ A comprehensive, free, and open-source guide to mastering Next.js - from zero to
 
 | Tool | Version | Purpose |
 |------|---------|---------|
-| Next.js | 16 | Framework (App Router, Turbopack) |
+| Next.js | 16.5 | Framework (App Router, Turbopack) |
 | React | 19 | UI (Server Components, useActionState) |
 | TypeScript | 5 | Type safety |
 | Tailwind CSS | 4 | Styling (utility-first) |
@@ -54,8 +54,8 @@ A comprehensive, free, and open-source guide to mastering Next.js - from zero to
 ```bash
 git clone https://github.com/StarKnightt/Next.JS-Learning.git
 cd Next.JS-Learning
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).

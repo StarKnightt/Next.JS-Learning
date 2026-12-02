@@ -106,6 +106,13 @@ return NextResponse.json({ query, page });
     language: "tsx",
   },
   {
+    type: "callout",
+    calloutType: "info",
+    title: "Experimental in 16.5: Route Handlers in Go",
+    content:
+      "Next.js 16.5 can run a route.go file right next to your TypeScript routes, and Turbopack compiles it to a native executable. It needs Go 1.24+ and experimental.goRoutes: true in next.config.ts. Write it like a normal Go HTTP handler: package route, then func GET(w http.ResponseWriter, r *http.Request). It's experimental, so don't ship it to production yet.",
+  },
+  {
     type: "video",
     title: "Watch and Learn",
     videos: [

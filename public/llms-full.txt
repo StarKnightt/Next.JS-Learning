@@ -62,6 +62,7 @@ Fetch data directly in Server Components with async/await. Caching strategies:
 - Dynamic: fresh on every request (use `cookies()`, `headers()`, or `searchParams`)
 - ISR: `revalidate: 60` refreshes every 60 seconds
 - `"use cache"` directive (Next.js 16): caches entire function results
+- `"use cache: remote"` (Next.js 16.5): shared cache that is reused across deployments when code and env are unchanged
 
 ## Chapter 9: Server Actions
 
@@ -118,7 +119,7 @@ Static metadata, dynamic generateMetadata, title templates, sitemaps, robots.txt
 
 ## Chapter 17: Performance & Optimization
 
-Core Web Vitals (LCP < 2.5s, INP < 200ms, CLS < 0.1), next/image with priority, next/font self-hosting, dynamic imports for code splitting, Server Components for zero-JS pages, bundle analysis with @next/bundle-analyzer.
+Core Web Vitals (LCP < 2.5s, INP < 200ms, CLS < 0.1), next/image with priority, next/font self-hosting, dynamic imports for code splitting, Server Components for zero-JS pages, bundle analysis with `next build --analyze` (built in since 16.5).
 
 ---
 

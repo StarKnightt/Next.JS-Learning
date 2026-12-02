@@ -134,7 +134,7 @@ return (
     calloutType: "info",
     title: "Analyze your bundle",
     content:
-      "Install @next/bundle-analyzer to see exactly what's bloating your bundle:\n• npm install @next/bundle-analyzer\n• Wrap your next.config.ts with the analyzer\n• Run ANALYZE=true npm run build\n• A visual treemap opens showing every package and its size",
+      "Since Next.js 16.5 the bundle analyzer is built in, no plugin needed:\n• Run 'next build --analyze'\n• The report comes from the same compile as your production build, so there's no second build and it matches exactly what you deploy\n• See which packages make up your JS and CSS\n(On older versions: install @next/bundle-analyzer and run ANALYZE=true npm run build.)",
   },
   { type: "heading", content: "Server Components = Free Performance", level: 3 },
   {

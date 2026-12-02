@@ -108,7 +108,26 @@ return (
     calloutType: "tip",
     title: "My production checklist",
     content:
-      "Before deploying:\n1) Run 'npm run build' locally to catch errors\n2) Check bundle size with @next/bundle-analyzer\n3) Test with Lighthouse\n4) Ensure all images use next/image\n5) Set up error monitoring (Sentry)\n6) Add proper metadata for SEO",
+      "Before deploying:\n1) Run 'npm run build' locally to catch errors\n2) Check bundle size with 'next build --analyze'\n3) Test with Lighthouse\n4) Ensure all images use next/image\n5) Set up error monitoring (Sentry)\n6) Add proper metadata for SEO",
+  },
+  { type: "heading", content: "Keeping Next.js Up to Date", level: 3 },
+  {
+    type: "text",
+    content:
+      "Next.js ships a new minor release every couple of months. You can upgrade by hand, or (new in 16.5) let a coding agent do it in CI: 'next upgrade --ci' sets up a GitHub Actions workflow that checks daily for a new release (or only security advisories) and opens a pull request with the upgrade.",
+  },
+  {
+    type: "code",
+    code: `# Manual upgrade
+npm install next@latest
+
+# Let a coding agent upgrade your app right now
+npx next@canary upgrade --agent=latest
+
+# Set up automatic upgrade PRs in GitHub Actions
+npx next@canary upgrade --ci`,
+    filename: "Terminal",
+    language: "bash",
   },
   {
     type: "video",

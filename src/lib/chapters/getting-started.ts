@@ -115,7 +115,7 @@ npm run dev
     calloutType: "tip",
     title: "Turbopack is now the default",
     content:
-      "Since Next.js 16, Turbopack (Rust-based bundler) is the default for both dev AND build. It's significantly faster than Webpack. If you somehow need Webpack, use 'next dev --webpack'. But honestly, just use Turbopack.",
+      "Since Next.js 16, Turbopack (Rust-based bundler) is the default for both dev AND build. It's significantly faster than Webpack. If you somehow need Webpack, use 'next dev --webpack'. But honestly, just use Turbopack.\n\nNext.js 16.5 made it even faster: in Vercel's own benchmark, cold compiles were ~4x faster than 16.4 and peak memory dropped by about a third. Turbopack also now cleans up its own disk cache automatically, so the .next folder no longer grows forever.",
   },
   { type: "heading", content: "System Requirements", level: 3 },
   {
