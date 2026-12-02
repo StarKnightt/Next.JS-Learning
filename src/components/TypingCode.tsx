@@ -67,21 +67,16 @@ const lines = [
 export function TypingCode() {
   const [visibleLines, setVisibleLines] = useState(0);
   const [charCount, setCharCount] = useState(0);
-  const [phase, setPhase] = useState<"typing" | "pausing" | "resetting">("typing");
+  const [phase, setPhase] = useState<"typing" | "pausing">("typing");
 
   useEffect(() => {
     if (phase === "pausing") {
       const pause = setTimeout(() => {
-        setPhase("resetting");
+        setVisibleLines(0);
+        setCharCount(0);
+        setPhase("typing");
       }, 2000);
       return () => clearTimeout(pause);
-    }
-
-    if (phase === "resetting") {
-      setVisibleLines(0);
-      setCharCount(0);
-      setPhase("typing");
-      return;
     }
 
     const timer = setTimeout(() => {

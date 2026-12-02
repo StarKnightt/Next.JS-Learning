@@ -8,19 +8,8 @@ interface TocItem {
   level: number;
 }
 
-export function TableOfContents() {
-  const [headings, setHeadings] = useState<TocItem[]>([]);
+export function TableOfContents({ headings }: { headings: TocItem[] }) {
   const [activeId, setActiveId] = useState<string>("");
-
-  useEffect(() => {
-    const elements = document.querySelectorAll("article h2[id], article h3[id]");
-    const items: TocItem[] = Array.from(elements).map((el) => ({
-      id: el.id,
-      text: el.textContent || "",
-      level: el.tagName === "H2" ? 2 : 3,
-    }));
-    setHeadings(items);
-  }, []);
 
   useEffect(() => {
     if (headings.length === 0) return;
@@ -36,8 +25,10 @@ export function TableOfContents() {
       { rootMargin: "-80px 0px -60% 0px", threshold: 0.1 }
     );
 
-    const elements = document.querySelectorAll("article h2[id], article h3[id]");
-    elements.forEach((el) => observer.observe(el));
+    for (const h of headings) {
+      const el = document.getElementById(h.id);
+      if (el) observer.observe(el);
+    }
 
     return () => observer.disconnect();
   }, [headings]);

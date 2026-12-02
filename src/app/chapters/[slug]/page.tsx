@@ -123,7 +123,11 @@ export default async function ChapterPage({ params }: PageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <TableOfContents />
+      <TableOfContents
+        headings={content
+          .filter((b) => b.type === "heading" && b.content)
+          .map((b) => ({ id: slugify(b.content!), text: b.content!, level: b.level ?? 2 }))}
+      />
       {/* Chapter header */}
       <div className="mb-10">
         <Link

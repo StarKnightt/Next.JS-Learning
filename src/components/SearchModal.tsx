@@ -1,31 +1,32 @@
 "use client";
 
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { search, SearchEntry } from "@/lib/search-index";
 
 export function SearchModal({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [query, setQuery] = useState("");
-  const [results, setResults] = useState<SearchEntry[]>([]);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [wasOpen, setWasOpen] = useState(open);
+  const results = useMemo<SearchEntry[]>(() => search(query, 12), [query]);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
 
-  useEffect(() => {
+  // Reset when the modal opens (state adjusted during render, not in an effect)
+  if (open !== wasOpen) {
+    setWasOpen(open);
     if (open) {
       setQuery("");
-      setResults([]);
       setActiveIndex(0);
-      setTimeout(() => inputRef.current?.focus(), 50);
     }
-  }, [open]);
+  }
 
   useEffect(() => {
-    const r = search(query, 12);
-    setResults(r);
-    setActiveIndex(0);
-  }, [query]);
+    if (!open) return;
+    const t = setTimeout(() => inputRef.current?.focus(), 50);
+    return () => clearTimeout(t);
+  }, [open]);
 
   const navigate = useCallback(
     (entry: SearchEntry) => {
@@ -83,7 +84,10 @@ export function SearchModal({ open, onClose }: { open: boolean; onClose: () => v
             ref={inputRef}
             type="text"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setActiveIndex(0);
+            }}
             onKeyDown={handleKeyDown}
             placeholder="Search chapters, topics..."
             className="flex-1 bg-transparent outline-none text-base font-medium placeholder:opacity-40"

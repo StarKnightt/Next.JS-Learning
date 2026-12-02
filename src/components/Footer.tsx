@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export function Footer() {
   return (
     <footer className="brutal-border-thin border-b-0 border-x-0 bg-foreground text-background">
@@ -15,14 +17,14 @@ export function Footer() {
             <h4 className="font-bold mb-3 text-brutal-yellow">Quick Links</h4>
             <ul className="space-y-2 text-sm opacity-80">
               <li>
-                <a href="/chapters/getting-started" className="hover:text-brutal-yellow transition-colors">
+                <Link href="/chapters/getting-started" className="hover:text-brutal-yellow transition-colors">
                   Getting Started
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/roadmap" className="hover:text-brutal-yellow transition-colors">
+                <Link href="/roadmap" className="hover:text-brutal-yellow transition-colors">
                   Learning Roadmap
-                </a>
+                </Link>
               </li>
               <li>
                 <a href="https://nextjs.org/docs" target="_blank" rel="noopener noreferrer" className="hover:text-brutal-yellow transition-colors">
@@ -74,6 +76,11 @@ export function Footer() {
               <li>
                 <a href="https://x.com/prasenx" target="_blank" rel="noopener noreferrer" className="hover:text-brutal-lime transition-colors">
                   Twitter/X ↗
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/sponsors/StarKnightt" target="_blank" rel="noopener noreferrer" className="text-brutal-pink hover:text-brutal-lime transition-colors font-semibold">
+                  ♥ Sponsor this guide ↗
                 </a>
               </li>
               <li>

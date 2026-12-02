@@ -1,5 +1,5 @@
 import { chapters } from "./chapters";
-import { chapterContents, ContentBlock } from "./content";
+import { chapterContents } from "./content";
 
 export interface SearchEntry {
   chapterSlug: string;
