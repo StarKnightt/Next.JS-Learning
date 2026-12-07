@@ -191,7 +191,7 @@ function DataFlowDiagram() {
 
         {/* Middleware */}
         <rect x="175" y="100" width="100" height="60" fill="#B388FF" stroke="#1a1a1a" strokeWidth="3" />
-        <text x="225" y="125" textAnchor="middle" fontWeight="bold" fontSize="11" fontFamily="system-ui">Middleware</text>
+        <text x="225" y="125" textAnchor="middle" fontWeight="bold" fontSize="11" fontFamily="system-ui">Proxy</text>
         <text x="225" y="145" textAnchor="middle" fontSize="9" fontFamily="system-ui">Auth/Redirect</text>
 
         {/* Arrow */}

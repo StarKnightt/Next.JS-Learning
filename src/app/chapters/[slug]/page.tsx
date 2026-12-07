@@ -10,6 +10,7 @@ import { MarkComplete } from "@/components/MarkComplete";
 import { TableOfContents } from "@/components/TableOfContents";
 import { slugify } from "@/lib/search-index";
 import type { Metadata } from "next";
+import { NEXT_VERSION, LAST_UPDATED, formatDate } from "@/lib/site";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -83,6 +84,7 @@ export default async function ChapterPage({ params }: PageProps) {
         url: "https://prasen.dev",
       },
       isAccessibleForFree: true,
+      dateModified: LAST_UPDATED,
       inLanguage: "en",
       proficiencyLevel:
         chapter.level === "beginner" ? "Beginner" : "Expert",
@@ -146,6 +148,13 @@ export default async function ChapterPage({ params }: PageProps) {
         </div>
         <h1 className="text-3xl md:text-5xl font-bold mt-4">{chapter.title}</h1>
         <p className="text-lg opacity-70 mt-3">{chapter.description}</p>
+        <p className="mt-4 text-sm font-mono font-semibold opacity-70">
+          Updated for{" "}
+          <Link href="/whats-new" className="underline decoration-2 underline-offset-2 hover:bg-brutal-yellow">
+            Next.js {NEXT_VERSION}
+          </Link>{" "}
+          · <time dateTime={LAST_UPDATED}>{formatDate(LAST_UPDATED)}</time>
+        </p>
       </div>
 
       {/* Chapter content */}
@@ -239,9 +248,9 @@ function ContentRenderer({ block }: { block: (typeof chapterContents)[string][nu
         <div className="brutal-border bg-white overflow-hidden my-6 overflow-x-auto">
           <div className="min-w-[500px]">
             <div className="grid grid-cols-3 bg-foreground text-background p-3 font-bold text-sm">
-              <span>Feature</span>
-              <span>What it does</span>
-              <span>When to use</span>
+              {(block.columns ?? ["Feature", "What it does", "When to use"]).map((col) => (
+                <span key={col}>{col}</span>
+              ))}
             </div>
             {block.items!.map((item, i) => (
               <div

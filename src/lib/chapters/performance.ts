@@ -136,6 +136,13 @@ return (
     content:
       "Since Next.js 16.5 the bundle analyzer is built in, no plugin needed:\n• Run 'next build --analyze'\n• The report comes from the same compile as your production build, so there's no second build and it matches exactly what you deploy\n• See which packages make up your JS and CSS\n(On older versions: install @next/bundle-analyzer and run ANALYZE=true npm run build.)",
   },
+  {
+    type: "callout",
+    calloutType: "tip",
+    title: "Experimental in 16.5: Request Insights",
+    content:
+      "Set experimental.requestInsights: true in next.config.ts and 'next dev' keeps your 500 most recent requests in memory, with timing for each shown in the Next.js DevTools. Great for finding the slow fetch that's holding up a page.",
+  },
   { type: "heading", content: "Server Components = Free Performance", level: 3 },
   {
     type: "text",

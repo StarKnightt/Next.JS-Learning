@@ -124,7 +124,7 @@ const stats = await fetch("https://api.example.com/stats");
   {
     type: "text",
     content:
-      "Next.js 16 introduces the 'use cache' directive. Instead of configuring caching per-fetch, you can mark entire functions or components as cacheable:",
+      "Next.js 16 introduces the 'use cache' directive. Instead of configuring caching per-fetch, you can mark entire functions or components as cacheable. It needs cacheComponents: true in next.config.ts (on by default in new apps since 16.4):",
   },
   {
     type: "code",
@@ -155,6 +155,77 @@ return (
     title: "use cache vs fetch options",
     content:
       "The 'use cache' directive caches the entire function result, not just individual fetch calls.\n• Simpler than per-fetch config\n• Pair with cacheLife() for expiration control\n• Pair with cacheTag() for on-demand revalidation",
+  },
+  {
+    type: "code",
+    code: `import { cacheLife, cacheTag } from "next/cache";
+
+async function getProjects(userId: string) {
+"use cache";
+cacheLife("hours");          // how long it stays fresh
+cacheTag(\`projects-\${userId}\`); // a label you can expire later
+return db.project.findMany({ where: { userId } });
+}`,
+    filename: "cacheLife + cacheTag",
+    language: "tsx",
+    highlight: [5, 6],
+  },
+  { type: "heading", content: "Expiring Cache: updateTag vs revalidateTag", level: 3 },
+  {
+    type: "text",
+    content:
+      "When data changes, expire the tag. Use updateTag in a Server Action when the user must see their own change right away (the next request waits for fresh data). Use revalidateTag with the 'max' profile when serving slightly stale data while it refreshes in the background is fine.",
+  },
+  {
+    type: "code",
+    code: `"use server";
+import { updateTag, revalidateTag } from "next/cache";
+
+export async function createProject(formData: FormData) {
+await db.project.create({ data: { name: formData.get("name") as string } });
+
+// User just created it, so show it immediately
+updateTag("projects");
+}
+
+export async function syncFromGitHub() {
+await importRepos();
+// Background refresh is fine here
+revalidateTag("projects", "max");
+}`,
+    filename: "app/actions.ts",
+    language: "tsx",
+    highlight: [8, 14],
+  },
+  {
+    type: "comparison",
+    columns: ["", "updateTag", "revalidateTag(tag, \"max\")"],
+    items: [
+      { label: "Where", left: "Server Actions only", right: "Server Actions and Route Handlers" },
+      { label: "Next request", left: "Waits for fresh data", right: "Gets cached data, refreshes in background" },
+      { label: "Use for", left: "Read-your-own-writes (forms, likes)", right: "Webhooks, syncs, admin updates" },
+    ],
+  },
+  { type: "heading", content: "Per-User Caching with 'use cache: private'", level: 3 },
+  {
+    type: "text",
+    content:
+      "Regular 'use cache' can't read cookies() or headers(), because the result is shared by everyone. 'use cache: private' can: it caches per user, and in production the result is reused only within one request, never shared between users. Use it for personalized data like recommendations.",
+  },
+  {
+    type: "code",
+    code: `import { cookies } from "next/headers";
+import { cacheLife } from "next/cache";
+
+async function getRecommendations(productId: string) {
+"use cache: private";
+cacheLife({ stale: 60 });
+const session = (await cookies()).get("session-id")?.value ?? "guest";
+return getPersonalizedRecommendations(productId, session);
+}`,
+    filename: "use cache: private",
+    language: "tsx",
+    highlight: [5, 7],
   },
   { type: "heading", content: "Cross-Deployment Caching with 'use cache: remote' (16.5)", level: 3 },
   {

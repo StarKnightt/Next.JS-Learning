@@ -43,7 +43,7 @@ return (
     calloutType: "tip",
     title: "New in 16.5: prefetch=\"navigation\"",
     content:
-      "Next.js 16.4 added navigation() from 'next/cache', which lets a page hold back some cached content until the user actually clicks. In 16.5 you can override that per link: <Link href=\"/message/42\" prefetch=\"navigation\"> prefetches that deferred content too. Use it on the link the user is most likely to click next, like a 'Next unread' button.",
+      "Next.js 16.4 added two helpers to 'next/cache': await navigation() holds content back until the user actually clicks, and await prefetch() keeps it out of the page shell but still lets a link prefetch it. Both need Cache Components. In 16.5 you can override that per link: <Link href=\"/message/42\" prefetch=\"navigation\"> prefetches that deferred content too. Use it on the link the user is most likely to click next, like a 'Next unread' button.",
   },
   {
     type: "callout",

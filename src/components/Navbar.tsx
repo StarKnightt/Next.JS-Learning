@@ -49,6 +49,7 @@ export function Navbar() {
               <NavLink href="/">Home</NavLink>
               <NavLink href="/chapters/getting-started">Start Learning</NavLink>
               <NavLink href="/roadmap">Roadmap</NavLink>
+              <NavLink href="/whats-new">What&apos;s New</NavLink>
               <button
                 onClick={openSearch}
                 className="flex items-center gap-2 ml-2 px-3 py-1.5 text-sm font-semibold bg-white border-2 border-foreground hover:bg-foreground hover:text-white transition-colors group"
@@ -104,6 +105,7 @@ export function Navbar() {
               <MobileLink href="/" onClick={() => setMobileOpen(false)}>Home</MobileLink>
               <MobileLink href="/chapters/getting-started" onClick={() => setMobileOpen(false)}>Start Learning</MobileLink>
               <MobileLink href="/roadmap" onClick={() => setMobileOpen(false)}>Roadmap</MobileLink>
+              <MobileLink href="/whats-new" onClick={() => setMobileOpen(false)}>What&apos;s New</MobileLink>
               <a
                 href={`https://github.com/${REPO}`}
                 target="_blank"

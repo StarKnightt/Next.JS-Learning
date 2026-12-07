@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { NEXT_VERSION, LAST_UPDATED, formatDate } from "@/lib/site";
 
 export function Footer() {
   return (
@@ -24,6 +25,11 @@ export function Footer() {
               <li>
                 <Link href="/roadmap" className="hover:text-brutal-yellow transition-colors">
                   Learning Roadmap
+                </Link>
+              </li>
+              <li>
+                <Link href="/whats-new" className="hover:text-brutal-yellow transition-colors">
+                  What&apos;s New in Next.js
                 </Link>
               </li>
               <li>
@@ -95,6 +101,9 @@ export function Footer() {
         <div className="mt-10 pt-6 border-t border-white/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm opacity-60">
           <span>
             Made with care by <a href="https://prasen.dev" target="_blank" rel="noopener noreferrer" className="underline hover:text-brutal-yellow transition-colors">Prasen</a>. Keep building, keep learning.
+          </span>
+          <span className="font-mono">
+            Next.js {NEXT_VERSION} · Updated <time dateTime={LAST_UPDATED}>{formatDate(LAST_UPDATED)}</time>
           </span>
           <a
             href="https://github.com/StarKnightt/Next.JS-Learning/pulls"

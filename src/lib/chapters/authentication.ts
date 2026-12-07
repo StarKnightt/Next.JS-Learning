@@ -114,9 +114,9 @@ return (
   {
     type: "callout",
     calloutType: "tip",
-    title: "Middleware for auth",
+    title: "Proxy for auth",
     content:
-      "For protecting multiple routes, combine Auth.js with middleware. Check the session in middleware and redirect unauthenticated users. This way you don't need auth checks in every individual page.",
+      "For protecting multiple routes, combine Auth.js with proxy.ts (called middleware before Next.js 16). Check the session in proxy and redirect unauthenticated users. This way you don't need auth checks in every individual page.",
   },
   {
     type: "video",

@@ -1,9 +1,10 @@
 # Next.js Learning by Prasen
 
-> A comprehensive guide to mastering Next.js (v16.5), from absolute basics to production-ready patterns. 17 chapters covering the App Router, Server Components, data fetching, authentication, and deployment.
+> A comprehensive guide to mastering Next.js (v16.5.1), from absolute basics to production-ready patterns. 17 chapters covering the App Router, Server Components, data fetching, authentication, and deployment.
 
 Site: https://learn.prasen.dev
-Last updated: December 2026 (current with Next.js 16.5)
+Last updated: December 8, 2026 (current with Next.js 16.5.1)
+Release timeline: https://learn.prasen.dev/whats-new
 
 ## About
 
@@ -21,7 +22,7 @@ This is a free, open-source educational resource for learning Next.js. Built by 
 - Chapter 8: Data Fetching & Caching (intermediate)
 - Chapter 9: Server Actions & Forms (intermediate)
 - Chapter 10: API Routes / Route Handlers (intermediate)
-- Chapter 11: Middleware (intermediate)
+- Chapter 11: Proxy, formerly Middleware (intermediate)
 - Chapter 12: Loading & Error Handling (intermediate)
 - Chapter 13: Authentication with Auth.js (advanced)
 - Chapter 14: Advanced Patterns - PPR, Parallel Routes (advanced)
@@ -37,7 +38,7 @@ This is a free, open-source educational resource for learning Next.js. Built by 
 - Data fetching patterns (SSG, SSR, ISR, Streaming)
 - Server Actions for mutations
 - Route Handlers (API routes)
-- Middleware for auth, redirects, rewrites
+- Proxy (proxy.ts, formerly middleware.ts) for auth, redirects, rewrites
 - Authentication with Auth.js v5
 - Partial Prerendering (PPR)
 - Image, font, and bundle optimization
@@ -45,7 +46,7 @@ This is a free, open-source educational resource for learning Next.js. Built by 
 
 ## Tech Stack
 
-- Next.js 16.5
+- Next.js 16.5.1
 - React 19
 - TypeScript
 - Tailwind CSS v4

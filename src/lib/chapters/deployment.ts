@@ -31,7 +31,7 @@ git push origin main
     calloutType: "info",
     title: "What Vercel gives you",
     content:
-      "Automatic HTTPS, global CDN, serverless functions, edge middleware:\n• Preview deployments for every PR\n• Built-in analytics\n• Zero-config setup\n• Free tier is generous for personal projects",
+      "Automatic HTTPS, global CDN, serverless functions, proxy:\n• Preview deployments for every PR\n• Built-in analytics\n• Zero-config setup\n• Free tier is generous for personal projects",
   },
   { type: "heading", content: "Self-Hosting with Docker", level: 2 },
   {

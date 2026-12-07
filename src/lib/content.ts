@@ -9,6 +9,7 @@ export interface ContentBlock {
   title?: string;
   level?: 2 | 3;
   items?: { left: string; right: string; label: string }[];
+  columns?: [string, string, string];
   videos?: { id: string; title: string; channel: string }[];
 }
 

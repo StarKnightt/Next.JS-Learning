@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { NEXT_VERSION } from "@/lib/site";
 
 export const alt = "Next.js Learning by Prasen";
 export const size = { width: 1200, height: 630 };
@@ -70,7 +71,7 @@ export default async function Image() {
                 display: "flex",
               }}
             >
-              Next.js 16
+              {`Next.js ${NEXT_VERSION}`}
             </div>
             <div
               style={{

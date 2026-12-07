@@ -1,20 +1,27 @@
 import type { ContentBlock } from "../content";
 
 export const content: ContentBlock[] = [
-  { type: "heading", content: "Middleware: Intercept Every Request", level: 2 },
+  { type: "heading", content: "Proxy: Intercept Every Request", level: 2 },
   {
     type: "text",
     content:
-      "Middleware runs BEFORE your route handles the request. It's perfect for auth checks, redirects, A/B testing, geolocation-based routing, and request/response modification. It runs on the Edge runtime (fast, everywhere).",
+      "Proxy runs BEFORE your route handles the request. It's perfect for auth checks, redirects, A/B testing, country-based routing, and changing request or response headers. You might know it by its old name: Middleware.",
   },
-  { type: "heading", content: "Creating Middleware", level: 3 },
+  {
+    type: "callout",
+    calloutType: "warning",
+    title: "Middleware was renamed to Proxy in Next.js 16",
+    content:
+      "Since Next.js 16.0, the middleware.ts file is deprecated and renamed to proxy.ts, and the exported function is called proxy instead of middleware. Proxy runs on the Node.js runtime, and you can't change that: setting a runtime option in proxy.ts throws an error.\n\nMigrating an older app? One command renames the file and the function for you:\nnpx @next/codemod@canary middleware-to-proxy .",
+  },
+  { type: "heading", content: "Creating a Proxy", level: 3 },
   {
     type: "code",
-    code: `// src/middleware.ts (must be at src root, not in app/)
+    code: `// src/proxy.ts (next to your app/ folder, NOT inside it)
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
 // Check if user is authenticated
 const token = request.cookies.get("session-token");
 
@@ -31,28 +38,28 @@ response.headers.set("x-custom-header", "hello");
 return response;
 }
 
-// Only run middleware on these paths
+// Only run proxy on these paths
 export const config = {
 matcher: ["/dashboard/:path*", "/api/:path*"],
 };`,
-    filename: "src/middleware.ts",
+    filename: "src/proxy.ts",
     language: "tsx",
-    highlight: [1, 10, 11, 12, 23, 24],
+    highlight: [1, 5, 10, 11, 12, 23, 24],
   },
   {
     type: "callout",
     calloutType: "warning",
     title: "File location matters",
     content:
-      "middleware.ts MUST be at the root of your src/ directory (or project root if no src/). NOT inside app/. If you put it in the wrong place, it won't run.",
+      "proxy.ts goes in the project root, or inside src/ if you use one, at the same level as your app/ folder. NOT inside app/. In the wrong place, it simply won't run.\n• Export one function, named proxy (or as the default export)\n• matcher values must be constants, because Next.js reads them at build time",
   },
-  { type: "heading", content: "Common Middleware Patterns", level: 2 },
+  { type: "heading", content: "Common Proxy Patterns", level: 2 },
   {
     type: "code",
     code: `import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
 const { pathname } = request.nextUrl;
 
 // 1. Redirect old URLs
@@ -65,8 +72,10 @@ if (pathname === "/docs") {
   return NextResponse.rewrite(new URL("/docs/introduction", request.url));
 }
 
-// 3. Geolocation-based routing
-const country = request.geo?.country ?? "US";
+// 3. Country-based routing
+// request.geo was removed in Next.js 15. On Vercel, read the
+// country from the x-vercel-ip-country header instead.
+const country = request.headers.get("x-vercel-ip-country") ?? "US";
 if (country === "IN" && !pathname.startsWith("/in")) {
   return NextResponse.redirect(new URL(\`/in\${pathname}\`, request.url));
 }
@@ -80,21 +89,32 @@ return response;
 export const config = {
 matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
 };`,
-    filename: "src/middleware.ts",
+    filename: "src/proxy.ts",
     language: "tsx",
+    highlight: [19, 20, 21],
   },
   {
     type: "callout",
     calloutType: "tip",
-    title: "Keep middleware lean",
+    title: "Keep proxy lean",
     content:
-      "Middleware runs on EVERY matched request. Keep it fast.\n• Don't do database queries here\n• Don't do heavy computation\n• Use it for quick checks: is there a cookie? redirect? rewrite?\n• Heavy auth logic belongs in your route/page",
+      "Proxy runs on EVERY matched request. Keep it fast.\n• Don't do database queries here\n• Don't do heavy computation\n• Use it for quick checks: is there a cookie? redirect? rewrite?\n• Heavy auth logic belongs in your route/page",
+  },
+  {
+    type: "comparison",
+    columns: ["", "Middleware (before 16)", "Proxy (16+)"],
+    items: [
+      { label: "File name", left: "middleware.ts (deprecated)", right: "proxy.ts" },
+      { label: "Function", left: "export function middleware()", right: "export function proxy()" },
+      { label: "Runtime", left: "Edge by default", right: "Node.js (not configurable)" },
+      { label: "Matching", left: "export const config = { matcher }", right: "Same, unchanged" },
+    ],
   },
   {
     type: "video",
     title: "Watch and Learn",
     videos: [
-      { id: "t1KTTZbqCm0", title: "Middleware in Next.js", channel: "Codevolution" },
+      { id: "t1KTTZbqCm0", title: "Middleware in Next.js (same ideas, now called Proxy)", channel: "Codevolution" },
       { id: "sIVL4JMqRfc", title: "Middleware & Self-Hosting", channel: "Lee Robinson" },
     ],
   },

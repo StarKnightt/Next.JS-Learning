@@ -4,6 +4,7 @@ import { TypingCode } from "@/components/TypingCode";
 import { HeroAnimations, FadeInUp, StaggerContainer, StaggerItem } from "@/components/HeroAnimations";
 import { ProgressBar } from "@/components/ProgressBar";
 import Link from "next/link";
+import { NEXT_VERSION, LAST_UPDATED, formatDate } from "@/lib/site";
 
 export default function Home() {
   const beginnerChapters = chapters.filter((c) => c.level === "beginner");
@@ -55,9 +56,14 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <HeroAnimations>
-              <div className="brutal-border bg-white inline-block px-3 py-1 mb-6 brutal-shadow-sm">
-                <span className="font-mono text-sm font-bold">v16 • App Router • Turbopack</span>
-              </div>
+              <Link
+                href="/whats-new"
+                className="brutal-border bg-white inline-block px-3 py-1 mb-6 brutal-shadow-sm hover:bg-brutal-lime transition-colors"
+              >
+                <span className="font-mono text-sm font-bold">
+                  v{NEXT_VERSION} • Updated {formatDate(LAST_UPDATED)} →
+                </span>
+              </Link>
               <h1 className="text-5xl md:text-7xl font-bold leading-tight mb-6">
                 Learn Next.js
                 <br />

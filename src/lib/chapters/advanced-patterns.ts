@@ -82,11 +82,11 @@ return (
     content:
       "Convention: (.) intercepts same level, (..) one level up, (..)(..) two levels up, (...) from root.",
   },
-  { type: "heading", content: "Partial Prerendering (Experimental)", level: 2 },
+  { type: "heading", content: "Partial Prerendering with Cache Components", level: 2 },
   {
     type: "text",
     content:
-      "PPR combines static and dynamic rendering in a single route. The static shell is served instantly from CDN, then dynamic parts stream in. It's the future of Next.js rendering.",
+      "Partial Prerendering (PPR) combines static and dynamic rendering in a single route. The static shell is served instantly, then dynamic parts stream in. It used to be an experimental flag (experimental.ppr). Today it's part of Cache Components: turn on cacheComponents and partialPrefetching, and every route gets a static shell automatically.",
   },
   {
     type: "code",
@@ -94,15 +94,21 @@ return (
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-experimental: {
-  ppr: true, // Enable Partial Prerendering
-},
+cacheComponents: true,     // static shell + 'use cache'
+partialPrefetching: true,  // prefetch just the shell, instantly
 };
 
 export default nextConfig;`,
     filename: "next.config.ts",
     language: "tsx",
-    highlight: [6],
+    highlight: [5, 6],
+  },
+  {
+    type: "callout",
+    calloutType: "info",
+    title: "Cache Components are becoming the default",
+    content:
+      "Since Next.js 16.4, new apps from create-next-app have Cache Components on by default, and the Next.js team says it will become the default for everyone in Next.js 17. If you start a project today, learn this model. It replaces the implicit caching of older App Router versions.",
   },
   {
     type: "code",
@@ -128,6 +134,20 @@ return (
     filename: "src/app/product/page.tsx",
     language: "tsx",
     highlight: [10, 11, 14, 15],
+  },
+  { type: "heading", content: "Guarantee a Page Stays Static: ensureStatic (16.4)", level: 3 },
+  {
+    type: "text",
+    content:
+      "It's easy to make a page dynamic by accident, like reading cookies() deep inside a component. Next.js 16.4 added the ensureStatic route config to catch that at build time. With 'navigation', the build fails if anything in the page is dynamic.",
+  },
+  {
+    type: "code",
+    code: `// app/layout.tsx (or any page.tsx)
+export const ensureStatic = "navigation";
+// Other values: "prefetch" and "shell"`,
+    filename: "app/layout.tsx",
+    language: "tsx",
   },
   {
     type: "callout",
