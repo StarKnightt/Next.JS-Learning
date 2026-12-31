@@ -112,6 +112,13 @@ return (
   },
   { type: "heading", content: "Keeping Next.js Up to Date", level: 3 },
   {
+    type: "callout",
+    calloutType: "danger",
+    title: "Security release: be on 16.5.2 or newer",
+    content:
+      "On December 15, 2026, Next.js fixed 5 high and 3 moderate security issues. Versions 16.0 to 16.5.1 are affected, and so are older ones: 15.x before 15.5.31, and at least one issue goes back to 13.\n• On 16: upgrade to 16.5.2 or newer\n• On 15: upgrade to 15.5.31 or newer\n• On 13 or 14: move to a supported version\nRun 'npx next --version' to see what you have.",
+  },
+  {
     type: "text",
     content:
       "Next.js ships a new minor release every couple of months. You can upgrade by hand, or (new in 16.5) let a coding agent do it in CI: 'next upgrade --ci' sets up a GitHub Actions workflow that checks daily for a new release (or only security advisories) and opens a pull request with the upgrade.",

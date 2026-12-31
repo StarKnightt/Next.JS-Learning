@@ -37,6 +37,23 @@ export default function WhatsNewPage() {
         </span>
       </div>
 
+      <section className="brutal-border bg-brutal-cyan/30 p-5 sm:p-6 mb-8">
+        <h2 className="text-xl font-bold mb-2">Coming in early 2027: Next.js 17</h2>
+        <p className="opacity-80 mb-3">
+          Turbopack becomes the only bundler and webpack support is removed. If your scripts still
+          use <code className="font-mono font-semibold whitespace-nowrap">--webpack</code>, plan the move now. Next.js
+          16 keeps getting critical and security fixes for at least 18 months after 17 ships.
+        </p>
+        <a
+          href="https://nextjs.org/blog/deprecating-webpack-support-as-nextjs-moves-to-turbopack"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-sm font-semibold underline"
+        >
+          Official announcement ↗
+        </a>
+      </section>
+
       <ol className="space-y-8">
         {releases.map((release, i) => (
           <li key={release.version} className="brutal-border bg-white p-5 sm:p-6 brutal-shadow-sm">
@@ -82,9 +99,9 @@ export default function WhatsNewPage() {
               </ul>
             )}
 
-            {release.blog && (
+            {release.notes && (
               <a
-                href={release.blog}
+                href={release.notes}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-sm font-semibold opacity-70 hover:opacity-100 underline"

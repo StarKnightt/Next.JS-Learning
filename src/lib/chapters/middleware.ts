@@ -5,7 +5,7 @@ export const content: ContentBlock[] = [
   {
     type: "text",
     content:
-      "Proxy runs BEFORE your route handles the request. It's perfect for auth checks, redirects, A/B testing, country-based routing, and changing request or response headers. You might know it by its old name: Middleware.",
+      "Proxy runs BEFORE your route handles the request. It's perfect for sending logged-out users to the login page early, redirects, A/B testing, country-based routing, and changing request or response headers. You might know it by its old name: Middleware.",
   },
   {
     type: "callout",
@@ -22,10 +22,11 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
 export function proxy(request: NextRequest) {
-// Check if user is authenticated
+// Is there a session cookie? Quick check only: it could be fake.
+// Use your auth library's own cookie name here.
 const token = request.cookies.get("session-token");
 
-// Protect dashboard routes
+// Send logged-out visitors to /login early
 if (request.nextUrl.pathname.startsWith("/dashboard")) {
   if (!token) {
     return NextResponse.redirect(new URL("/login", request.url));
@@ -44,7 +45,7 @@ matcher: ["/dashboard/:path*", "/api/:path*"],
 };`,
     filename: "src/proxy.ts",
     language: "tsx",
-    highlight: [1, 5, 10, 11, 12, 23, 24],
+    highlight: [1, 5, 11, 12, 13, 24, 25],
   },
   {
     type: "callout",
@@ -98,7 +99,7 @@ matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
     calloutType: "tip",
     title: "Keep proxy lean",
     content:
-      "Proxy runs on EVERY matched request. Keep it fast.\n• Don't do database queries here\n• Don't do heavy computation\n• Use it for quick checks: is there a cookie? redirect? rewrite?\n• Heavy auth logic belongs in your route/page",
+      "Proxy runs on EVERY matched request. Keep it fast.\n• Don't do database queries here\n• Don't do heavy computation\n• Use it for quick checks: is there a cookie? redirect? rewrite?\n• Proxy can redirect logged-out users, but the real auth check belongs next to your data, never only here",
   },
   {
     type: "comparison",

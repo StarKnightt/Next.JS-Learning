@@ -57,7 +57,7 @@ export const content: ContentBlock[] = [
   {
     type: "text",
     content:
-      "Here's the full list of what you get out of the box when you choose Next.js:\n\n• **File-based routing** - create a file, get a URL. No react-router config needed.\n• **Server-side rendering (SSR)** - pages render on the server for fast load times and SEO.\n• **Static generation (SSG)** - pre-build pages at compile time for blazing speed.\n• **API routes** - full backend API without a separate server.\n• **Image optimization** - automatic WebP, lazy loading, responsive sizes.\n• **Zero-config TypeScript** - just rename .js to .tsx and go.\n• **Built-in CSS/Tailwind support** - no webpack config nightmares.\n• **Middleware** - run code before requests hit your pages (auth, redirects).\n• **Server Actions** - mutate data from forms without writing API endpoints.\n• **Streaming & Suspense** - show parts of the page as they load.\n• **Edge Runtime** - run code at the CDN edge for ultra-low latency.",
+      "Here's the full list of what you get out of the box when you choose Next.js:\n\n• **File-based routing** - create a file, get a URL. No react-router config needed.\n• **Server-side rendering (SSR)** - pages render on the server for fast load times and SEO.\n• **Static generation (SSG)** - pre-build pages at compile time for blazing speed.\n• **API routes** - full backend API without a separate server.\n• **Image optimization** - automatic WebP, lazy loading, responsive sizes.\n• **Zero-config TypeScript** - just rename .js to .tsx and go.\n• **Built-in CSS/Tailwind support** - no webpack config nightmares.\n• **Proxy (formerly Middleware)** - run code before requests hit your pages (auth, redirects).\n• **Server Actions** - mutate data from forms without writing API endpoints.\n• **Streaming & Suspense** - show parts of the page as they load.\n• **Edge Runtime** - run code at the CDN edge for ultra-low latency.",
   },
   { type: "heading", content: "Setting Up Your First Project", level: 2 },
   {
@@ -115,7 +115,7 @@ npm run dev
     calloutType: "tip",
     title: "Turbopack is now the default",
     content:
-      "Since Next.js 16, Turbopack (Rust-based bundler) is the default for both dev AND build. It's significantly faster than Webpack. If you somehow need Webpack, use 'next dev --webpack'. But honestly, just use Turbopack.\n\nNext.js 16.5 made it even faster: in Vercel's own benchmark, cold compiles were ~4x faster than 16.4 and peak memory dropped by about a third. Turbopack also now cleans up its own disk cache automatically, so the .next folder no longer grows forever.",
+      "Since Next.js 16, Turbopack (Rust-based bundler) is the default for both dev AND build. It's significantly faster than Webpack. You can still opt into Webpack with 'next dev --webpack', but don't start anything new on it: Next.js 17 (early 2027) removes Webpack support completely.\n\nNext.js 16.5 made it even faster: in Vercel's own benchmark, cold compiles were ~4x faster than 16.4 and peak memory dropped by about a third. Turbopack also now cleans up its own disk cache automatically, so the .next folder no longer grows forever.",
   },
   { type: "heading", content: "System Requirements", level: 3 },
   {

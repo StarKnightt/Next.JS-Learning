@@ -113,10 +113,10 @@ return (
   },
   {
     type: "callout",
-    calloutType: "tip",
-    title: "Proxy for auth",
+    calloutType: "warning",
+    title: "Proxy is not your security check",
     content:
-      "For protecting multiple routes, combine Auth.js with proxy.ts (called middleware before Next.js 16). Check the session in proxy and redirect unauthenticated users. This way you don't need auth checks in every individual page.",
+      "For protecting multiple routes, combine Auth.js with proxy.ts (called middleware before Next.js 16). Read the session cookie in proxy and redirect logged-out users early. That's a convenience, not protection.\n\nThe Next.js team is clear that proxy is not an authorization boundary. Always check the session again where the data is read or changed: in your Server Components, Server Actions and Route Handlers, or in one shared data access layer they all call.",
   },
   {
     type: "video",

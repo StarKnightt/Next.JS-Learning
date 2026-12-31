@@ -92,7 +92,7 @@ export const chapters: Chapter[] = [
     slug: "middleware",
     number: 11,
     title: "Proxy (formerly Middleware)",
-    description: "Run code before a request completes with proxy.ts. Auth checks, redirects, rewrites, and country-based routing.",
+    description: "Run code before a request completes with proxy.ts. Early login redirects, URL redirects, rewrites, and country-based routing.",
     level: "intermediate",
     color: "bg-brutal-purple/40",
   },

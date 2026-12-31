@@ -88,7 +88,7 @@ export async function GET(request: Request) {
 
 ## Chapter 11: Proxy (formerly Middleware)
 
-Create `proxy.ts` at project root (or in `src/`) and export a `proxy` function. Renamed from `middleware.ts` in Next.js 16; runs on the Node.js runtime. Runs before every matched request. Use for auth checks, redirects, rewrites, country-based routing. Migrate with `npx @next/codemod@canary middleware-to-proxy .`
+Create `proxy.ts` at project root (or in `src/`) and export a `proxy` function. Renamed from `middleware.ts` in Next.js 16; runs on the Node.js runtime. Runs before every matched request. Use for early login redirects (not as the real auth check), redirects, rewrites, country-based routing. Migrate with `npx @next/codemod@canary middleware-to-proxy .`
 
 ## Chapter 12: Loading & Error States
 
@@ -98,7 +98,7 @@ Create `proxy.ts` at project root (or in `src/`) and export a `proxy` function. 
 
 ## Chapter 13: Authentication
 
-Auth.js (NextAuth v5) with OAuth providers, credentials, JWT/database sessions. Combine with proxy.ts for route protection.
+Auth.js (NextAuth v5) with OAuth providers, credentials, JWT/database sessions. Use proxy.ts only for early redirects; do the real authorization check next to the data (Server Components, Server Actions, Route Handlers or a data access layer).
 
 ## Chapter 14: Advanced Patterns
 

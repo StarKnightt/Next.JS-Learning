@@ -160,11 +160,12 @@ return (
     type: "code",
     code: `import { cacheLife, cacheTag } from "next/cache";
 
-async function getProjects(userId: string) {
+async function getProjects() {
 "use cache";
 cacheLife("hours");          // how long it stays fresh
-cacheTag(\`projects-\${userId}\`); // a label you can expire later
-return db.project.findMany({ where: { userId } });
+cacheTag("projects");        // a label you can expire later
+// Same list for everyone, so it's safe to share
+return db.project.findMany();
 }`,
     filename: "cacheLife + cacheTag",
     language: "tsx",
